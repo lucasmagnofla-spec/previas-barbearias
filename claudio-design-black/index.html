@@ -2,315 +2,472 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cláudio Black · Barbearia em Campo Grande</title>
-  <meta name="description" content="Nota 5,0 com mais de 500 avaliações no Google em Santos.">
-  <meta property="og:title" content="Cláudio Black · Campo Grande">
-  <meta property="og:description" content="Nota 5,0 com mais de 500 avaliações no Google em Santos.">
-  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cláudio Design Black · Barbearia em Campo Grande</title>
+  <meta name="description" content="Mais de 500 avaliações nota máxima no Campo Grande. Aberta de segunda a domingo com agendamento direto no WhatsApp.">
+  <meta name="theme-color" content="#141312">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root {
+      --bg: #141312;
+      --surface: #211F1D;
+      --surface-2: #2E2B28;
+      --ink: #FAF7F2;
+      --muted: #B0A89E;
+      --accent: #F28705;
+      --accent-ink: #141312;
+      --light-bg: #F4EFE8;
+      --light-surface: #FFFFFF;
+      --light-ink: #171513;
+      --light-muted: #5C554E;
+      --glow-1: rgba(242, 135, 5, 0.36);
+      --glow-2: rgba(255, 195, 82, 0.16);
+    }
+  </style>
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="site-header" id="site-header">
-    <a href="#inicio" class="wordmark" data-hero-enter style="transition-delay:40ms">Cláudio Black</a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#casa" data-hero-enter style="transition-delay:90ms">A casa</a>
-      <a href="#servicos" data-hero-enter style="transition-delay:140ms">Serviços</a>
-      <a href="#agendar" class="nav-book" data-hero-enter style="transition-delay:190ms">Agendar</a>
-    </nav>
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">Menu</button>
+  <!-- Shared crisp SVG icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-razor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M20 4 8.2 15.8M14.4 14.4 20 20M8.2 8.2 12 12"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.45 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.71C5.79.71.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6-1.57a11.32 11.32 0 0 0 5.44 1.39h.01c6.25 0 11.35-5.1 11.35-11.36 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#topo" class="brand-lockup">
+        <span class="brand-mark"><svg><use href="#i-razor"/></svg></span>
+        <span>Cláudio Black</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#manifesto">A casa</a>
+        <a href="#experiencia">Ritual</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#avaliacoes">Avaliações</a>
+      </nav>
+      <a href="#agendar" class="btn sm" data-magnet>Agendar agora</a>
+    </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-ui>
-    <button type="button" class="mobile-drawer-close" id="drawer-close">Fechar</button>
-    <nav aria-label="Menu móvel">
-      <a href="#inicio">Início</a>
-      <a href="#casa">A casa</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#ambiente">Ambiente</a>
-      <a href="#agendar">Agendar horário</a>
-    </nav>
-    <p class="footer-legal">R. Amazonas, 65 - A · Campo Grande</p>
-  </div>
+  <main id="topo">
+    <!-- CHAPTER 1: HERO -->
+    <section class="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">Cláudio Black</div>
 
-  <main>
-    <!-- HERO: Window opens to the edges -->
-    <section class="hero-wrap" id="inicio" aria-label="Apresentação">
-      <div class="hero-stage">
-        <div class="hero-media" id="hero-media">
-          <img src="../assets/hero-barber.jpg" alt="Interior clássico de barbearia com cadeira de couro preto e luz quente" width="1600" height="900">
-          <div class="hero-scrim" aria-hidden="true"></div>
-        </div>
-
-        <div class="hero-grid">
-          <div class="hero-left" id="hero-left">
-            <h1 class="hero-title">
-              <span class="line" data-hero-enter style="transition-delay:120ms">Cláudio Black</span>
-              <span class="line line-accent" data-hero-enter style="transition-delay:210ms">Campo Grande</span>
-            </h1>
-            <p class="hero-kind" data-hero-enter style="transition-delay:250ms">Barbearia em Campo Grande, Santos, SP</p>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="status-pill" data-hero-in>
+            <span class="status-dot"></span>
+            <span id="live-status">507 AVALIAÇÕES · NOTA 5,0 EM SANTOS</span>
           </div>
 
-          <div class="hero-right" id="hero-right">
-            <p class="hero-meta tabular" data-hero-enter style="transition-delay:240ms">
-              <strong>5,0 no Google</strong> · 507 avaliações<br>
-              <span id="hero-status">Horário marcado pelo WhatsApp</span>
-            </p>
-            <p class="hero-desc" data-hero-enter style="transition-delay:310ms">Nota 5,0 com mais de 500 avaliações no Google em Santos.</p>
-            <a href="#agendar" class="btn-primary" data-hero-enter style="transition-delay:380ms">Agendar horário</a>
+          <h1 class="hero-title">
+            <span class="line"><span>VOCÊ TEM</span></span>
+            <span class="line"><span class="accent-word">UM ESTILO,</span></span>
+            <span class="line"><span>NÓS SURPREENDEMOS.</span></span>
+          </h1>
+
+          <p class="hero-lead" data-hero-in>Mais de 500 avaliações nota máxima no Campo Grande. Aberta de segunda a domingo com agendamento direto no WhatsApp.</p>
+
+          <div class="hero-actions" data-hero-in>
+            <a href="#agendar" class="btn" data-magnet data-cursor="AGENDAR">
+              <svg><use href="#i-wa"/></svg>
+              Agendar horário
+            </a>
+            <a href="#experiencia" class="btn ghost" data-magnet>
+              Conhecer a casa
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-proof-row" data-hero-in>
+            <div class="proof-stat">
+              <strong class="tabular">5,0 ★</strong>
+              <span>Nota no Google</span>
+            </div>
+            <div class="proof-stat">
+              <strong class="tabular">+507</strong>
+              <span>Avaliações reais</span>
+            </div>
+            <div class="proof-stat">
+              <strong>507 avaliações 5,0</strong>
+              <span>Campo Grande, Santos, SP</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-scroll-hint" id="hero-hint" aria-hidden="true">Role para entrar</div>
+        <div class="hero-visual">
+          <div class="hero-card" id="heroCard" data-cursor="EXPLORAR">
+            <img src="../assets/shops/claudio-design-black.jpg" alt="Cláudio Design Black em Campo Grande" style="object-position:center 30%" width="1000" height="1250">
+            <div class="hero-card-vignette"></div>
+            <div class="hero-card-caption">
+              <div>
+                <b>Cláudio Design Black</b>
+                <span>R. Amazonas, 65 - A · Campo Grande</span>
+              </div>
+              <div class="rating-chip tabular">5,0 ★</div>
+            </div>
+          </div>
+
+          <div class="barber-stamp" aria-hidden="true">
+            <svg class="ring-txt" viewBox="0 0 120 120">
+              <defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <text><textPath href="#stampCircle" startOffset="0%">CLÁUDIO DESIGN BLACK • CAMPO GRANDE • SANTOS • </textPath></text>
+            </svg>
+            <svg class="stamp-ico"><use href="#i-razor"/></svg>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="section-shell">
-      <!-- SECTION 1: ABOUT (Wide photo, colour tile, facts) -->
-      <section class="about-section container" id="casa">
-        <h2 class="about-heading" data-reveal>Precisão em cada linha.</h2>
-        <p class="about-lead" data-reveal style="transition-delay:90ms">Na Rua Amazonas, no Campo Grande, a Barbearia Cláudio Design Black alcançou 507 avaliações com nota máxima 5,0, abrindo de segunda a domingo.</p>
-
-        <div class="about-mosaic">
-          <div class="about-photo-tile" data-reveal style="transition-delay:140ms">
-            <img src="../assets/craft-tools.jpg" alt="Tesoura de aço, navalha aberta, pincel de barba e toalha escura sobre bancada de pedra" width="1200" height="900" loading="lazy">
-            <div class="about-photo-note">
-              <p>Acabamento milimétrico, degradê limpo e respeito ao estilo de cada cliente com agendamento imediato pelo WhatsApp.</p>
-            </div>
-          </div>
-
-          <div class="about-right-col">
-            <div class="colour-tile" data-reveal style="transition-delay:210ms">
-              <svg class="region-svg" viewBox="0 0 280 200" aria-hidden="true">
-      <path d="M18,122 C84,134 156,138 264,116 L264,184 L18,184 Z" fill="rgba(255,255,255,0.14)"/>
-      <path d="M24,112 C94,124 166,126 258,104 M84,82 L76,172 M152,86 L146,176 M214,80 L212,170" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" fill="none"/>
-      <circle cx="149" cy="124" r="14" fill="rgba(255,255,255,0.18)"/>
-      <circle cx="149" cy="124" r="5.5" fill="#ffffff"/>
-    </svg>
-              <div class="colour-tile-caption">
-                <span>Campo Grande</span>
-                <span>Santos, SP</span>
-              </div>
-            </div>
-
-            <dl class="facts-grid">
-              <div class="fact-item" data-reveal style="transition-delay:250ms">
-                <dt>Avaliação</dt>
-                <dd class="tabular">5,0 / 5,0</dd>
-              </div>
-              <div class="fact-item" data-reveal style="transition-delay:300ms">
-                <dt>Avaliações</dt>
-                <dd class="tabular">507 no Google</dd>
-              </div>
-              <div class="fact-item" data-reveal style="transition-delay:350ms">
-                <dt>Endereço</dt>
-                <dd>Campo Grande</dd>
-              </div>
-              <div class="fact-item" data-reveal style="transition-delay:400ms">
-                <dt>Funcionamento</dt>
-                <dd id="fact-status" class="tabular">Consulte horários</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: SERVICES (Statement, table pushed right) -->
-      <section class="services-section container" id="servicos">
-        <h2 class="services-heading" data-reveal>
-          <span class="indent-line">Corte, barba e ritual</span>
-          <span class="plain-line">feitos sob medida.</span>
-        </h2>
-
-        <div class="services-layout">
-          <div class="services-photo-col" data-reveal style="transition-delay:120ms">
-            <img src="../assets/cut-portrait.jpg" alt="Barbeiro executando degradê de precisão com pente e máquina" width="900" height="1200" loading="lazy">
-          </div>
-
-          <div class="services-tag-col" data-reveal style="transition-delay:140ms">Serviços</div>
-
-          <div class="services-table-col">
-            <ul class="service-list">
-              <li class="service-row" data-reveal style="transition-delay:80ms">
-                <button type="button" class="service-btn" data-pick-service="Corte clássico">
-                  <span class="service-kind">Cabelo</span>
-                  <span class="service-name">Corte clássico na tesoura e máquina</span>
-                  <span class="service-price tabular">R$ 60 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:130ms">
-                <button type="button" class="service-btn" data-pick-service="Degradê / Skin fade">
-                  <span class="service-kind">Cabelo</span>
-                  <span class="service-name">Degradê navalhado com finalização</span>
-                  <span class="service-price tabular">R$ 65 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:180ms">
-                <button type="button" class="service-btn" data-pick-service="Corte + lavagem">
-                  <span class="service-kind">Cabelo</span>
-                  <span class="service-name">Corte completo com lavagem e pomada</span>
-                  <span class="service-price tabular">R$ 75 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:230ms">
-                <button type="button" class="service-btn" data-pick-service="Acabamento">
-                  <span class="service-kind">Manutenção</span>
-                  <span class="service-name">Acabamento e contorno na navalha</span>
-                  <span class="service-price tabular">R$ 30 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row group-break" data-reveal style="transition-delay:280ms">
-                <button type="button" class="service-btn" data-pick-service="Barba com toalha quente">
-                  <span class="service-kind">Barba</span>
-                  <span class="service-name">Barboterapia com toalha quente e óleo</span>
-                  <span class="service-price tabular">R$ 50 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:330ms">
-                <button type="button" class="service-btn" data-pick-service="Combo corte e barba">
-                  <span class="service-kind">Combo</span>
-                  <span class="service-name">Corte completo + barba na toalha quente</span>
-                  <span class="service-price tabular">R$ 100 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:380ms">
-                <button type="button" class="service-btn" data-pick-service="Sobrancelha na navalha">
-                  <span class="service-kind">Detalhe</span>
-                  <span class="service-name">Limpeza de sobrancelha na navalha</span>
-                  <span class="service-price tabular">R$ 25 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-              <li class="service-row" data-reveal style="transition-delay:430ms">
-                <button type="button" class="service-btn" data-pick-service="Hidratação capilar">
-                  <span class="service-kind">Tratamento</span>
-                  <span class="service-name">Hidratação e finalização personalizada</span>
-                  <span class="service-price tabular">R$ 45 <span class="service-arrow" aria-hidden="true">→</span></span>
-                </button>
-              </li>
-            </ul>
-            <p class="services-footnote" data-reveal style="transition-delay:460ms">
-              Clique em qualquer serviço para já abrir o agendamento preenchido. Tabela ilustrativa, ajustada com os seus valores reais.
-            </p>
-          </div>
-        </div>
-      </section>
+    <!-- CHAPTER 2: KINETIC TILTED MARQUEE -->
+    <div class="marquee-shell" aria-hidden="true">
+      <div class="marquee-band">
+        <div class="marquee-track" id="marqueeTrack"><span class="marquee-item">Cláudio Design Black</span><span class="marquee-item">Corte na Tesoura</span><span class="marquee-item">Degradê Navalhado</span><span class="marquee-item">Barboterapia</span><span class="marquee-item">Toalha Quente</span><span class="marquee-item">Nota 5,0 no Google</span><span class="marquee-item">Campo Grande</span><span class="marquee-item">507 avaliações 5,0</span><span class="marquee-item">Cláudio Design Black</span><span class="marquee-item">Corte na Tesoura</span><span class="marquee-item">Degradê Navalhado</span><span class="marquee-item">Barboterapia</span><span class="marquee-item">Toalha Quente</span><span class="marquee-item">Nota 5,0 no Google</span><span class="marquee-item">Campo Grande</span><span class="marquee-item">507 avaliações 5,0</span></div>
+      </div>
     </div>
 
-    <!-- SECTION 3: GALLERY RISING TRIPTYCH -->
-    <section class="triptych-wrap" id="ambiente" aria-label="Ambiente da barbearia">
-      <div class="triptych-stage">
-        <div class="triptych-header">
-          <h2 class="triptych-heading" data-reveal>Cadeira, navalha e silêncio<br>no ritmo certo.</h2>
-          <p class="triptych-sub" data-reveal style="transition-delay:100ms">Um espaço pensado para você sentar, relaxar e sair impecável.</p>
+    <!-- CHAPTER 3: RAZOR-DIAGONAL LIGHT SHEET + SCROLL MANIFESTO -->
+    <section class="light-sheet" id="manifesto" data-sheet>
+      <div class="wrap">
+        <div class="section-eyebrow">
+          <span class="eyebrow-bar"></span>
+          <span>507 AVALIAÇÕES · NOTA 5,0 EM SANTOS</span>
         </div>
 
-        <div class="triptych-frames">
-          <div class="trip-side" id="trip-left">
-            <img src="../assets/beard-ritual.jpg" alt="Ritual de toalha quente com vapor na barbearia" width="1200" height="900" loading="lazy">
+        <p class="manifesto-text"><span class="manifesto-word">Você</span> <span class="manifesto-word">tem</span> <span class="manifesto-word">um</span> <span class="manifesto-word">estilo,</span> <span class="manifesto-word">nós</span> <span class="manifesto-word">surpreendemos</span> <span class="manifesto-word">nos</span> <span class="manifesto-word">resultados.</span> <span class="manifesto-word">Mais</span> <span class="manifesto-word">de</span> <span class="manifesto-word">500</span> <span class="manifesto-word">clientes</span> <span class="manifesto-word">nota</span> <span class="manifesto-word">cinco</span> <span class="manifesto-word">em</span> <span class="manifesto-word">Santos</span> <span class="manifesto-word">com</span> <span class="manifesto-word">precisão</span> <span class="manifesto-word">milimétrica</span> <span class="manifesto-word">do</span> <span class="manifesto-word">começo</span> <span class="manifesto-word">ao</span> <span class="manifesto-word">fim.</span></p>
+
+        <div class="story-split">
+          <div class="story-photo-frame" data-cursor="VER">
+            <img src="../assets/hero-barber.jpg" alt="Interior e atmosfera da barbearia Cláudio Design Black" width="1400" height="900" loading="lazy">
           </div>
-          <div class="trip-center" id="trip-center">
-            <img src="../assets/barber-finish.jpg" alt="Acabamento de corte masculino na tesoura com iluminação lateral" width="900" height="1200" loading="lazy">
-          </div>
-          <div class="trip-side" id="trip-right">
-            <img src="../assets/craft-tools.jpg" alt="Ferramentas clássicas de barbearia sobre pedra escura" width="1200" height="900" loading="lazy">
+
+          <div class="story-metrics">
+            <div class="metric-box accent-box reveal">
+              <div class="metric-num tabular" data-count="5.0" data-decimals="1" data-suffix=" ★">5,0 ★</div>
+              <div class="metric-label">Avaliação real no Google Maps</div>
+            </div>
+            <div class="metric-box reveal">
+              <div class="metric-num tabular" data-count="507" data-decimals="0" data-suffix="+">507+</div>
+              <div class="metric-label">Clientes satisfeitos avaliando</div>
+            </div>
+            <div class="metric-box reveal">
+              <div class="metric-num tabular" data-count="7" data-decimals="0" data-suffix=" dias">7 dias</div>
+              <div class="metric-label">De atendimento por semana</div>
+            </div>
+            <div class="metric-box reveal">
+              <div class="metric-num">15s</div>
+              <div class="metric-label">Para agendar direto no WhatsApp</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: CONTACT & LIVE INTERACTIVE BOOKING CARD -->
-    <section class="booking-section" id="agendar" aria-label="Agendamento e visita">
-      <div class="booking-bg">
-        <img src="../assets/interior-mirror.jpg" alt="Estações de corte com espelhos iluminados e parede escura" width="1600" height="900" loading="lazy">
+    <!-- CHAPTER 4: CUBERTO STICKY STACKING EXPERIENCE CARDS -->
+    <section class="stack-section" id="experiencia">
+      <div class="wrap">
+        <div class="stack-head">
+          <div>
+            <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>O Ritual da Cadeira</span></div>
+            <h2 class="sec-title">Feito no detalhe,<br>do começo ao fim.</h2>
+          </div>
+          <p>Role para sentir cada etapa da experiência. Clique em qualquer ritual para já deixar seu horário pré-preenchido.</p>
+        </div>
+
+        <div class="cuberto-stack" id="cubertoStack">
+          <article class="stack-card" style="--i:0" data-card>
+            <div class="stack-card-inner" data-card-in>
+              <div class="stack-veil" data-veil></div>
+              <div class="stack-copy">
+                <div>
+                  <span class="stack-tag">Cabelo · Precisão</span>
+                  <h3>Corte &amp; Degradê Navalhado</h3>
+                  <p>Visagismo leve para o formato do seu rosto, transição limpa na máquina ou tesoura e acabamento navalhado com finalizador.</p>
+                </div>
+                <div class="stack-foot">
+                  <div class="stack-price tabular">R$ 65 <small>aprox. 40 min · valor ilustrativo</small></div>
+                  <button type="button" class="btn sm" data-pick-service="Degradê / Corte completo" data-pick-price="R$ 65" data-cursor="ESCOLHER">Escolher corte</button>
+                </div>
+              </div>
+              <div class="stack-media" data-cursor="VER">
+                <img src="../assets/cut-portrait.jpg" alt="Degradê navalhado feito com precisão" width="900" height="1200" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="stack-card" style="--i:1" data-card>
+            <div class="stack-card-inner" data-card-in>
+              <div class="stack-veil" data-veil></div>
+              <div class="stack-copy">
+                <div>
+                  <span class="stack-tag">Barba · Relaxamento</span>
+                  <h3>Barboterapia na Toalha Quente</h3>
+                  <p>Vapor quente para abrir os poros, espuma cremosa, navalha firme no contorno, balm calmante e hidratação completa dos fios.</p>
+                </div>
+                <div class="stack-foot">
+                  <div class="stack-price tabular">R$ 50 <small>aprox. 30 min · valor ilustrativo</small></div>
+                  <button type="button" class="btn sm" data-pick-service="Barboterapia com toalha quente" data-pick-price="R$ 50" data-cursor="ESCOLHER">Escolher barba</button>
+                </div>
+              </div>
+              <div class="stack-media" data-cursor="VER">
+                <img src="../assets/beard-ritual.jpg" alt="Ritual de barba com toalha quente e vapor" width="1200" height="900" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="stack-card" style="--i:2" data-card>
+            <div class="stack-card-inner" data-card-in>
+              <div class="stack-veil" data-veil></div>
+              <div class="stack-copy">
+                <div>
+                  <span class="stack-tag">Mais pedido · Experiência completa</span>
+                  <h3>Combo Corte + Barba Completa</h3>
+                  <p>O pacote favorito de quem chega para sair impecável: corte sob medida, barboterapia com toalha quente, lavagem e finalização.</p>
+                </div>
+                <div class="stack-foot">
+                  <div class="stack-price tabular">R$ 100 <small>aprox. 1h10 · valor ilustrativo</small></div>
+                  <button type="button" class="btn sm" data-pick-service="Combo Corte + Barba" data-pick-price="R$ 100" data-cursor="ESCOLHER">Escolher combo</button>
+                </div>
+              </div>
+              <div class="stack-media" data-cursor="VER">
+                <img src="../assets/barber-finish.jpg" alt="Finalização clássica na tesoura" width="900" height="1200" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="stack-card" style="--i:3" data-card>
+            <div class="stack-card-inner" data-card-in>
+              <div class="stack-veil" data-veil></div>
+              <div class="stack-copy">
+                <div>
+                  <span class="stack-tag">Manutenção · Ferramentas de precisão</span>
+                  <h3>Acabamento, Pezinho &amp; Detalhes</h3>
+                  <p>Ideal para manter o alinhamento entre cortes: contorno na navalha, limpeza de nuca e sobrancelha sem perder o ritmo da semana.</p>
+                </div>
+                <div class="stack-foot">
+                  <div class="stack-price tabular">R$ 30 <small>aprox. 20 min · valor ilustrativo</small></div>
+                  <button type="button" class="btn sm" data-pick-service="Acabamento & Pezinho" data-pick-price="R$ 30" data-cursor="ESCOLHER">Escolher acabamento</button>
+                </div>
+              </div>
+              <div class="stack-media" data-cursor="VER">
+                <img src="../assets/craft-tools.jpg" alt="Tesoura de aço, navalha e pincel sobre pedra" width="1200" height="900" loading="lazy">
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="booking-card" data-reveal data-ui>
-        <h2 class="booking-card-title">Agendar horário</h2>
-        <p class="booking-card-address">R. Amazonas, 65 - A<br>Campo Grande, Santos, SP</p>
+    <!-- CHAPTER 5: INTERACTIVE MENU WITH SLIDING PILL TABS -->
+    <section class="menu-section" id="servicos">
+      <div class="wrap">
+        <div class="menu-top">
+          <div>
+            <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>Tabela de Serviços</span></div>
+            <h2 class="sec-title">Escolha e agende<br>em um clique.</h2>
+          </div>
 
-        <ul class="booking-hours">
-          <li><span>Seg a Sex</span><span class="tabular">8h às 20h</span></li>
-          <li><span>Sábado</span><span class="tabular">8h às 18h</span></li>
-          <li><span>Domingo</span><span class="tabular">8h às 14h30</span></li>
-        </ul>
+          <div class="tabs-wrap" role="tablist" aria-label="Categorias de serviços">
+            <div class="tab-pill" id="tabPill" aria-hidden="true"></div>
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-cabelo">Cabelo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-barba">Barba &amp; Combo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-extras">Detalhes</button>
+          </div>
+        </div>
 
-        <div class="booking-form-block">
-          <div class="field-group">
-            <span class="field-title">Escolha o serviço</span>
-            <div class="chip-grid" id="booking-services">
-              <button type="button" class="choice-chip active" data-service="Combo corte e barba">Corte + Barba</button>
-              <button type="button" class="choice-chip" data-service="Corte clássico">Corte</button>
-              <button type="button" class="choice-chip" data-service="Barba com toalha quente">Barba</button>
-              <button type="button" class="choice-chip" data-service="Acabamento">Acabamento</button>
+        <div class="menu-grid" id="panel-cabelo" role="tabpanel">
+          <button type="button" class="menu-item reveal" data-pick-service="Corte clássico na tesoura" data-pick-price="R$ 60" data-cursor="AGENDAR">
+            <div><b>Corte Clássico na Tesoura</b><span>Acabamento alinhado + lavagem + pomada</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 60</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item reveal" data-pick-service="Degradê Navalhado" data-pick-price="R$ 65" data-cursor="AGENDAR">
+            <div><b>Degradê Navalhado (Skin Fade)</b><span>Transição limpa na zero/shaver + finalização</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 65</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item reveal" data-pick-service="Corte Infantil" data-pick-price="R$ 55" data-cursor="AGENDAR">
+            <div><b>Corte Infantil</b><span>Atendimento paciente e caprichado</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 55</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item reveal" data-pick-service="Corte + Hidratação" data-pick-price="R$ 85" data-cursor="AGENDAR">
+            <div><b>Corte + Hidratação Capilar</b><span>Limpeza profunda + maciez e brilho natural</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 85</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+        </div>
+
+        <div class="menu-grid" id="panel-barba" role="tabpanel" hidden>
+          <button type="button" class="menu-item" data-pick-service="Combo Corte + Barba" data-pick-price="R$ 100" data-cursor="AGENDAR">
+            <div><b>Combo Corte + Barba Completa</b><span>Nosso ritual completo com toalha quente</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 100</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item" data-pick-service="Barboterapia com toalha quente" data-pick-price="R$ 50" data-cursor="AGENDAR">
+            <div><b>Barboterapia com Toalha Quente</b><span>Vapor, navalha, balm pós-barba e óleo</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 50</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item" data-pick-service="Barba Express" data-pick-price="R$ 40" data-cursor="AGENDAR">
+            <div><b>Alinhamento de Barba Express</b><span>Contorno rápido na máquina e navalha</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 40</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item" data-pick-service="Combo Pai e Filho" data-pick-price="R$ 110" data-cursor="AGENDAR">
+            <div><b>Combo Pai &amp; Filho</b><span>Dois cortes no mesmo horário com conforto</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 110</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+        </div>
+
+        <div class="menu-grid" id="panel-extras" role="tabpanel" hidden>
+          <button type="button" class="menu-item" data-pick-service="Acabamento & Pezinho" data-pick-price="R$ 30" data-cursor="AGENDAR">
+            <div><b>Acabamento &amp; Pezinho</b><span>Contorno de nuca e costeletas na navalha</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 30</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+          <button type="button" class="menu-item" data-pick-service="Sobrancelha na Navalha" data-pick-price="R$ 25" data-cursor="AGENDAR">
+            <div><b>Limpeza de Sobrancelha</b><span>Design natural e discreto na navalha</span></div>
+            <div class="menu-item-right"><span class="menu-item-price tabular">R$ 25</span><span class="menu-go"><svg><use href="#i-arrow"/></svg></span></div>
+          </button>
+        </div>
+
+        <p class="menu-note">Tabela de exemplo — todos os serviços, descrições e preços são 100% personalizados com a tabela oficial da Cláudio Design Black.</p>
+      </div>
+    </section>
+
+    <!-- REAL GOOGLE REVIEWS -->
+    <section class="reviews-section" id="avaliacoes">
+      <div class="wrap">
+        <div class="section-eyebrow" style="color:var(--light-ink)"><span class="eyebrow-bar"></span><span>Quem corta, recomenda</span></div>
+        <h2 class="sec-title" style="color:var(--light-ink)">Nota 5,0 em 507<br>avaliações no Google.</h2>
+        <div class="reviews-grid">
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="review-quote">“Very professional! Totally recommended!”</p>
+          <div class="review-author">Guilherme Freitas · Avaliação real no Google</div>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-stars" aria-label="5,0 estrelas">★★★★★</div>
+          <p class="review-quote">“Nota média 5,0 em 507 avaliações verificadas no Google Maps em Campo Grande.”</p>
+          <div class="review-author">Google Avaliações · Cláudio Design Black</div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: LIVE INTERACTIVE BOOKING STUDIO -->
+    <section class="booking-section" id="agendar">
+      <div class="booking-aura" aria-hidden="true"></div>
+      <div class="wrap">
+        <div style="margin-bottom:44px">
+          <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>Link de Agendamento Online</span></div>
+          <h2 class="sec-title">Reserve sua cadeira<br>em 15 segundos.</h2>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-studio reveal">
+            <div class="studio-step">
+              <div class="studio-label"><b>1</b><span>Qual serviço você quer fazer?</span></div>
+              <div class="chip-row" id="pick-services">
+                <button type="button" class="pick-chip active" data-service="Combo Corte + Barba" data-price="R$ 100">Corte + Barba</button>
+                <button type="button" class="pick-chip" data-service="Degradê / Corte completo" data-price="R$ 65">Corte / Degradê</button>
+                <button type="button" class="pick-chip" data-service="Barboterapia com toalha quente" data-price="R$ 50">Barba Toalha Quente</button>
+                <button type="button" class="pick-chip" data-service="Acabamento & Pezinho" data-price="R$ 30">Acabamento</button>
+              </div>
+            </div>
+
+            <div class="studio-step">
+              <div class="studio-label"><b>2</b><span>Escolha um dia aberto</span></div>
+              <div class="chip-row" id="pick-days"></div>
+            </div>
+
+            <div class="studio-step">
+              <div class="studio-label"><b>3</b><span>Qual horário fica melhor?</span></div>
+              <div class="chip-row slots" id="pick-slots"></div>
+            </div>
+
+            <div class="studio-step" style="margin-bottom:0">
+              <label for="pick-name" class="studio-label"><b>4</b><span>Seu nome (opcional)</span></label>
+              <input type="text" id="pick-name" class="studio-input" placeholder="Como o barbeiro pode te chamar?">
             </div>
           </div>
 
-          <div class="field-group">
-            <span class="field-title">Dia disponível</span>
-            <div class="chip-grid" id="booking-days"></div>
-          </div>
+          <aside class="ticket-panel reveal">
+            <div class="ticket-card">
+              <div class="ticket-stripe"></div>
+              <div class="ticket-head">
+                <span>Resumo do horário</span>
+                <div class="ticket-live" id="ticket-live">Agenda online</div>
+              </div>
 
-          <div class="field-group">
-            <span class="field-title">Horário preferido</span>
-            <div class="chip-grid slots-grid" id="booking-slots"></div>
-          </div>
+              <div class="ticket-summary">
+                <div class="ticket-line"><span>Barbearia</span><b>Cláudio Design Black</b></div>
+                <div class="ticket-line"><span>Serviço</span><b id="t-service">Combo Corte + Barba</b></div>
+                <div class="ticket-line"><span>Dia</span><b id="t-day" class="tabular">—</b></div>
+                <div class="ticket-line"><span>Horário</span><b id="t-slot" class="tabular">—</b></div>
+                <div class="ticket-line"><span>Estimativa</span><b id="t-price" class="tabular">R$ 100</b></div>
+              </div>
 
-          <div class="field-group">
-            <label for="booking-name" class="field-title">Seu nome (opcional)</label>
-            <input type="text" id="booking-name" class="name-input" placeholder="Como prefere ser chamado?">
-          </div>
+              <ul class="ticket-hours">
+          <li><span>Seg a Sex</span><b class="tabular">8h às 20h</b></li>
+          <li><span>Sábado</span><b class="tabular">8h às 18h</b></li>
+          <li><span>Domingo</span><b class="tabular">8h às 14h30</b></li>
+              </ul>
+
+              <button type="button" class="btn ticket-cta" id="booking-submit" data-magnet data-cursor="WHATSAPP">
+                <svg><use href="#i-wa"/></svg>
+                Confirmar no WhatsApp
+              </button>
+
+              <div class="copy-link-row">
+                <span class="tabular">(13) 99641-0911</span>
+                <button type="button" class="copy-btn" id="copy-booking-link">Copiar link de agendamento</button>
+              </div>
+            </div>
+
+            <div class="location-box">
+              <div>
+                <b>Campo Grande, Santos, SP</b>
+                <span>R. Amazonas, 65 - A · Campo Grande</span>
+              </div>
+              <a href="https://www.google.com/maps/place/Barbearia+Cl%C3%A1udio+Design+Black+-+Barber+Shop+%7C+Barbearia+em+Santos/data=!4m7!3m6!1s0x94ce03182fc7bb4d:0xfa8af098f2a36738!8m2!3d-23.9542518!4d-46.3334794!16s%2Fg%2F11j8fvzbhk!19sChIJTbvHLxgDzpQROGej8pjwivo?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1" target="_blank" rel="noopener" class="btn sm ghost" style="flex:none">Ver rota</a>
+            </div>
+          </aside>
         </div>
-
-        <div class="booking-utility-row">
-          <span class="tabular">(13) 99641-0911</span>
-          <button type="button" class="copy-link-btn" id="copy-booking-link">Copiar link de agendamento</button>
-        </div>
-
-        <button type="button" class="booking-submit" id="booking-submit">Confirmar no WhatsApp</button>
       </div>
     </section>
   </main>
 
-  <!-- SECTION 5: SPLIT FOOTER -->
+  <!-- CHAPTER 7: GIANT KINETIC FOOTER -->
   <footer class="site-footer">
-    <div class="footer-photo">
-      <img src="../assets/beard-ritual.jpg" alt="Detalhe de atendimento com toalha quente e café na barbearia" width="1200" height="900" loading="lazy">
-    </div>
-
-    <div class="footer-menu-panel">
-      <div class="footer-wordmark">Cláudio Black</div>
-
-      <ul class="footer-big-menu">
-        <li data-reveal style="transition-delay:40ms"><a href="#inicio">Início</a></li>
-        <li data-reveal style="transition-delay:90ms"><a href="#casa">A casa</a></li>
-        <li data-reveal style="transition-delay:140ms"><a href="#servicos">Serviços</a></li>
-        <li data-reveal style="transition-delay:190ms"><a href="#ambiente">Ambiente</a></li>
-        <li data-reveal style="transition-delay:240ms"><a href="#agendar">Agendar</a></li>
-      </ul>
-
-      <div>
-        <div class="footer-info-cols">
-          <div>
-            <p>R. Amazonas, 65 - A<br>Campo Grande, Santos, SP</p>
-            <p><a href="https://www.google.com/maps/search/?api=1&query=Barbearia Cláudio Design Black - Barber Shop | Barbearia em Santos Campo Grande Santos, SP" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
-          </div>
-          <div>
-            <p class="tabular">WhatsApp: <a href="https://wa.me/5513996410911" target="_blank" rel="noopener noreferrer">(13) 99641-0911</a></p>
-            <p><a href="https://linktr.ee/barbeariaclaudiodesignblack" target="_blank" rel="noopener noreferrer">Links oficiais</a></p>
-          </div>
-        </div>
-        <p class="footer-legal">Prévia personalizada para Cláudio Black. Fotos e tabela são ilustrativas e ajustadas sob medida para a sua barbearia.</p>
+    <div class="wrap">
+      <div class="footer-giant"><span>Cláudio Black<em>.</em></span></div>
+      <div class="footer-bar">
+        <span>R. Amazonas, 65 - A · Campo Grande · Campo Grande, Santos, SP</span>
+        <span style="display:flex;gap:20px;flex-wrap:wrap">
+          <a href="https://wa.me/5513996410911" target="_blank" rel="noopener" class="tabular">WhatsApp (13) 99641-0911</a>
+          <a href="https://www.google.com/maps/place/Barbearia+Cl%C3%A1udio+Design+Black+-+Barber+Shop+%7C+Barbearia+em+Santos/data=!4m7!3m6!1s0x94ce03182fc7bb4d:0xfa8af098f2a36738!8m2!3d-23.9542518!4d-46.3334794!16s%2Fg%2F11j8fvzbhk!19sChIJTbvHLxgDzpQROGej8pjwivo?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://linktr.ee/barbeariaclaudiodesignblack" target="_blank" rel="noopener">Instagram / Links</a>
+        </span>
+      </div>
+      <div class="footer-bar" style="margin-top:16px;padding-top:16px">
+        <span>Prévia exclusiva criada sob medida com as cores e identidade da Cláudio Design Black. 100% personalizável.</span>
+        <span>Identidade: Concreto & Laranja Cláudio Black</span>
       </div>
     </div>
   </footer>
 
-  <script>window.__BARBER_CFG__ = {"name": "Cláudio Black", "phoneClean": "13996410911", "schedule": {"0": {"open": "08:00", "close": "14:30", "openMin": 480, "closeMin": 870}, "1": {"open": "08:00", "close": "19:00", "openMin": 480, "closeMin": 1140}, "2": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "3": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "4": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "5": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "6": {"open": "08:00", "close": "18:00", "openMin": 480, "closeMin": 1080}}};</script>
+  <!-- Floating quick WhatsApp -->
+  <a class="wa-float" id="waFloat" href="#agendar" aria-label="Agendar no WhatsApp" data-cursor="AGENDAR">
+    <svg><use href="#i-wa"/></svg>
+  </a>
+
+  <script>window.__BARBER_CFG__ = {"brand": "Cláudio Black", "brandFull": "Cláudio Design Black", "phoneClean": "13996410911", "schedule": {"0": {"open": "08:00", "close": "14:30", "openMin": 480, "closeMin": 870}, "1": {"open": "08:00", "close": "19:00", "openMin": 480, "closeMin": 1140}, "2": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "3": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "4": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "5": {"open": "08:00", "close": "20:00", "openMin": 480, "closeMin": 1200}, "6": {"open": "08:00", "close": "18:00", "openMin": 480, "closeMin": 1080}}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

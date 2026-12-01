@@ -3,183 +3,262 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel de Prévias · Top 10 Barbearias</title>
+  <title>Painel · Top 10 Barbearias (Identidades Reais)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: #0a0a0a; color: #efefef; font-family: "Newsreader", Georgia, serif; padding: clamp(28px, 4vw, 60px); line-height: 1.5; }
-    h1 { margin: 0 0 10px; font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
-    .lead { margin: 0 0 40px; color: #a3a3a3; font-size: 18px; max-width: 60ch; }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-    .hub-card { background: #151515; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .hub-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .hub-top h2 { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; }
-    .hub-top span { font-size: 14px; color: #efefef; white-space: nowrap; }
-    .hub-sub { margin: 8px 0 4px; color: #a3a3a3; font-size: 15px; }
-    .hub-tel { margin: 0; color: #efefef; font-size: 15px; }
-    .hub-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .hub-btn { background: #b11226; color: #ffffff; text-decoration: none; padding: 11px 18px; font-size: 15px; font-weight: 500; transition: background-color 160ms ease-out; }
-    .hub-btn:hover { background: #960f20; }
-    .hub-link { color: #efefef; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
-    .hub-copy { background: transparent; border: 0; padding: 4px 0; color: #a3a3a3; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .hub-copy:hover { color: #efefef; }
+    body { margin: 0; background: #0a0a0c; color: #f5f5f3; font-family: "Albert Sans", system-ui, sans-serif; padding: clamp(24px, 4vw, 56px); line-height: 1.5; }
+    header { max-width: 1320px; margin: 0 auto 40px; }
+    h1 { margin: 0 0 10px; font-family: "Clash Grotesk", system-ui, sans-serif; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.96; text-transform: uppercase; }
+    .lead { margin: 0; color: #9e9ea8; font-size: 17px; max-width: 68ch; }
+    .hub-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+    .hub-card { background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform 240ms cubic-bezier(.22,1,.36,1), border-color 220ms; }
+    .hub-card:hover { transform: translateY(-5px); border-color: var(--card-accent); }
+    .hub-thumb { position: relative; height: 190px; overflow: hidden; background: #1d1d22; }
+    .hub-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+    .hub-badge { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,12,0.86); color: #ffffff; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
+    .hub-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .hub-title-row h2 { margin: 0; font-family: "Clash Grotesk", system-ui, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .hub-sub { margin: 0; color: #9e9ea8; font-size: 14px; }
+    .hub-palette { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #d4d4dc; }
+    .swatch-row { display: flex; gap: 5px; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); display: inline-block; }
+    .hub-tel { margin: 0; font-size: 14px; color: #f5f5f3; font-weight: 600; }
+    .hub-actions { display: flex; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+    .hub-btn { background: var(--card-accent); color: var(--card-accent-ink); text-decoration: none; padding: 10px 18px; border-radius: 999px; font-family: "Clash Grotesk", system-ui, sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .hub-link { color: #f5f5f3; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; font-weight: 600; }
+    .hub-copy { background: transparent; border: 0; padding: 4px 0; color: #9e9ea8; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .hub-copy:hover { color: #ffffff; }
     .tabular { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
-  <h1>Painel · Top 10 Barbearias</h1>
-  <p class="lead">Clique em qualquer barbearia para abrir a prévia completa em nova aba (já com link de agendamento integrado ao WhatsApp real de cada uma).</p>
+  <header>
+    <h1>Painel · Top 10 Barbearias</h1>
+    <p class="lead">Cada prévia foi construída com a <strong>paleta real, foto, avaliações e identidade da própria barbearia</strong>, usando GSAP + ScrollTrigger + Lenis (cartões empilhados estilo Cuberto, corte diagonal, manifesto ativado no scroll, abas animadas e agendamento ao vivo no WhatsApp).</p>
+  </header>
   <section class="hub-grid">
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>1. Florencio’s</h2>
-            <span class="tabular">5,0 (128 aval.)</span>
+      <article class="hub-card" style="--card-accent:#D4813B;--card-accent-ink:#0D1A14">
+        <div class="hub-thumb">
+          <img src="./assets/shops/florencios-barbershop.jpg" alt="Florencio's Barbershop" loading="lazy">
+          <span class="hub-badge tabular">#1 · 5,0 ★ (128)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Florencio's Barbershop</h2>
           </div>
           <p class="hub-sub">Icaraí, Niterói, RJ · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#0D1A14" title="#0D1A14"></span><span class="swatch" style="background:#1D362B" title="#1D362B"></span><span class="swatch" style="background:#D4813B" title="#D4813B"></span><span class="swatch" style="background:#EFEAE0" title="#EFEAE0"></span></div>
+            <span>Verde Floresta & Couro Cognac</span>
+          </div>
           <p class="hub-tel tabular">(21) 97182-8260</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./florencios-barbershop/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./florencios-barbershop/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="florencios-barbershop/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./florencios-barbershop/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./florencios-barbershop/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="florencios-barbershop/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>2. Full Barber</h2>
-            <span class="tabular">5,0 (69 aval.)</span>
+      <article class="hub-card" style="--card-accent:#D9232E;--card-accent-ink:#FFFFFF">
+        <div class="hub-thumb">
+          <img src="./assets/shops/full-barber.jpg" alt="Full Barber" loading="lazy">
+          <span class="hub-badge tabular">#2 · 5,0 ★ (69)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Full Barber</h2>
           </div>
           <p class="hub-sub">Icaraí, Niterói, RJ · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#101012" title="#101012"></span><span class="swatch" style="background:#D9232E" title="#D9232E"></span><span class="swatch" style="background:#E0A838" title="#E0A838"></span><span class="swatch" style="background:#F2F1EC" title="#F2F1EC"></span></div>
+            <span>Preto Urbano & Vermelho Barber</span>
+          </div>
           <p class="hub-tel tabular">(21) 98228-3902</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./full-barber/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./full-barber/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="full-barber/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./full-barber/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./full-barber/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="full-barber/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>3. Juca’s</h2>
-            <span class="tabular">5,0 (35 aval.)</span>
+      <article class="hub-card" style="--card-accent:#EA5826;--card-accent-ink:#141416">
+        <div class="hub-thumb">
+          <img src="./assets/shops/jucas-barbershop.jpg" alt="Juca's Barbershop" loading="lazy">
+          <span class="hub-badge tabular">#3 · 5,0 ★ (35)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Juca's Barbershop</h2>
           </div>
           <p class="hub-sub">Barra da Tijuca, Rio de Janeiro, RJ · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#141416" title="#141416"></span><span class="swatch" style="background:#EA5826" title="#EA5826"></span><span class="swatch" style="background:#FFFFFF" title="#FFFFFF"></span><span class="swatch" style="background:#F4EFEA" title="#F4EFEA"></span></div>
+            <span>Carvão & Laranja Juca's 1987</span>
+          </div>
           <p class="hub-tel tabular">(21) 99885-9007</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./jucas-barbershop/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./jucas-barbershop/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="jucas-barbershop/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./jucas-barbershop/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./jucas-barbershop/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="jucas-barbershop/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>4. Rodrigues</h2>
-            <span class="tabular">4,9 (555 aval.)</span>
+      <article class="hub-card" style="--card-accent:#E03A22;--card-accent-ink:#FFFFFF">
+        <div class="hub-thumb">
+          <img src="./assets/shops/barbearia-rodrigues-gonzaga.jpg" alt="Barbearia Rodrigues Gonzaga" loading="lazy">
+          <span class="hub-badge tabular">#4 · 4,9 ★ (555)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Barbearia Rodrigues Gonzaga</h2>
           </div>
           <p class="hub-sub">Gonzaga, Santos, SP · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#0B0C10" title="#0B0C10"></span><span class="swatch" style="background:#E03A22" title="#E03A22"></span><span class="swatch" style="background:#1A4B9C" title="#1A4B9C"></span><span class="swatch" style="background:#F2F0EB" title="#F2F0EB"></span></div>
+            <span>Preto Noturno & Vermelho Rodrigues 1992</span>
+          </div>
           <p class="hub-tel tabular">(13) 97820-9977</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./barbearia-rodrigues-gonzaga/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./barbearia-rodrigues-gonzaga/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="barbearia-rodrigues-gonzaga/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./barbearia-rodrigues-gonzaga/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./barbearia-rodrigues-gonzaga/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="barbearia-rodrigues-gonzaga/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>5. RG Barber</h2>
-            <span class="tabular">4,9 (77 aval.)</span>
+      <article class="hub-card" style="--card-accent:#D1A960;--card-accent-ink:#17110C">
+        <div class="hub-thumb">
+          <img src="./assets/shops/rg-barber-shop.jpg" alt="RG Barber Shop" loading="lazy">
+          <span class="hub-badge tabular">#5 · 4,9 ★ (77)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>RG Barber Shop</h2>
           </div>
           <p class="hub-sub">Barra da Tijuca, Rio de Janeiro, RJ · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#17110C" title="#17110C"></span><span class="swatch" style="background:#33251B" title="#33251B"></span><span class="swatch" style="background:#D1A960" title="#D1A960"></span><span class="swatch" style="background:#F5EFE6" title="#F5EFE6"></span></div>
+            <span>Nogueira Escura & Ouro Champanhe</span>
+          </div>
           <p class="hub-tel tabular">(21) 96430-5944</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./rg-barber-shop/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./rg-barber-shop/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="rg-barber-shop/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./rg-barber-shop/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./rg-barber-shop/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="rg-barber-shop/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>6. Barbearia do John</h2>
-            <span class="tabular">4,8 (595 aval.)</span>
+      <article class="hub-card" style="--card-accent:#F4D800;--card-accent-ink:#111214">
+        <div class="hub-thumb">
+          <img src="./assets/shops/barbearia-do-john.jpg" alt="Barbearia do John" loading="lazy">
+          <span class="hub-badge tabular">#6 · 4,8 ★ (595)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Barbearia do John</h2>
           </div>
           <p class="hub-sub">Botafogo, Rio de Janeiro, RJ · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#141517" title="#141517"></span><span class="swatch" style="background:#2C2F35" title="#2C2F35"></span><span class="swatch" style="background:#F4D800" title="#F4D800"></span><span class="swatch" style="background:#ECECE8" title="#ECECE8"></span></div>
+            <span>Cimento Queimado & Amarelo Elétrico</span>
+          </div>
           <p class="hub-tel tabular">(21) 97934-0034</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./barbearia-do-john/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./barbearia-do-john/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="barbearia-do-john/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./barbearia-do-john/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./barbearia-do-john/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="barbearia-do-john/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>7. Brooklyn</h2>
-            <span class="tabular">4,7 (280 aval.)</span>
+      <article class="hub-card" style="--card-accent:#38B6E0;--card-accent-ink:#081016">
+        <div class="hub-thumb">
+          <img src="./assets/shops/barbershop-brooklyn.jpg" alt="Barbershop Brooklyn" loading="lazy">
+          <span class="hub-badge tabular">#7 · 4,7 ★ (280)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Barbershop Brooklyn</h2>
           </div>
           <p class="hub-sub">Ponta da Praia, Santos, SP · Sem site</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#0B1116" title="#0B1116"></span><span class="swatch" style="background:#1C2A36" title="#1C2A36"></span><span class="swatch" style="background:#38B6E0" title="#38B6E0"></span><span class="swatch" style="background:#EDF2F5" title="#EDF2F5"></span></div>
+            <span>Asfalto Noturno & Azul Aço Brooklyn</span>
+          </div>
           <p class="hub-tel tabular">(13) 99134-7875</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./barbershop-brooklyn/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./barbershop-brooklyn/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="barbershop-brooklyn/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./barbershop-brooklyn/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./barbershop-brooklyn/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="barbershop-brooklyn/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>8. Cláudio Black</h2>
-            <span class="tabular">5,0 (507 aval.)</span>
+      <article class="hub-card" style="--card-accent:#F28705;--card-accent-ink:#141312">
+        <div class="hub-thumb">
+          <img src="./assets/shops/claudio-design-black.jpg" alt="Cláudio Design Black" loading="lazy">
+          <span class="hub-badge tabular">#8 · 5,0 ★ (507)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Cláudio Design Black</h2>
           </div>
           <p class="hub-sub">Campo Grande, Santos, SP · Só Instagram / Linktree</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#141312" title="#141312"></span><span class="swatch" style="background:#2E2B28" title="#2E2B28"></span><span class="swatch" style="background:#F28705" title="#F28705"></span><span class="swatch" style="background:#F4EFE8" title="#F4EFE8"></span></div>
+            <span>Concreto & Laranja Cláudio Black</span>
+          </div>
           <p class="hub-tel tabular">(13) 99641-0911</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./claudio-design-black/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./claudio-design-black/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="claudio-design-black/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./claudio-design-black/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./claudio-design-black/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="claudio-design-black/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>9. Leal Barber</h2>
-            <span class="tabular">5,0 (449 aval.)</span>
+      <article class="hub-card" style="--card-accent:#D62839;--card-accent-ink:#FFFFFF">
+        <div class="hub-thumb">
+          <img src="./assets/shops/leal-barber-shop.jpg" alt="Leal Barber Shop" loading="lazy">
+          <span class="hub-badge tabular">#9 · 5,0 ★ (449)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Leal Barber Shop</h2>
           </div>
           <p class="hub-sub">José Menino, Santos, SP · Só Instagram / Linktree</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#0C0C0E" title="#0C0C0E"></span><span class="swatch" style="background:#F7F7F5" title="#F7F7F5"></span><span class="swatch" style="background:#D62839" title="#D62839"></span><span class="swatch" style="background:#F3F2EE" title="#F3F2EE"></span></div>
+            <span>Obsidiana, Giz & Carmesim Leal</span>
+          </div>
           <p class="hub-tel tabular">(13) 98838-8657</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./leal-barber-shop/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./leal-barber-shop/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="leal-barber-shop/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./leal-barber-shop/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./leal-barber-shop/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="leal-barber-shop/">Copiar link</button>
+          </div>
         </div>
       </article>
-      <article class="hub-card">
-        <div>
-          <div class="hub-top">
-            <h2>10. Caval Barber</h2>
-            <span class="tabular">5,0 (285 aval.)</span>
+      <article class="hub-card" style="--card-accent:#E5A524;--card-accent-ink:#15100C">
+        <div class="hub-thumb">
+          <img src="./assets/shops/caval-barber-shop.jpg" alt="Caval Barber Shop" loading="lazy">
+          <span class="hub-badge tabular">#10 · 5,0 ★ (285)</span>
+        </div>
+        <div class="hub-body">
+          <div class="hub-title-row">
+            <h2>Caval Barber Shop</h2>
           </div>
           <p class="hub-sub">Barra da Tijuca, Rio de Janeiro, RJ · Só Instagram / Linktree</p>
+          <div class="hub-palette">
+            <div class="swatch-row"><span class="swatch" style="background:#15100C" title="#15100C"></span><span class="swatch" style="background:#A84C2E" title="#A84C2E"></span><span class="swatch" style="background:#E5A524" title="#E5A524"></span><span class="swatch" style="background:#F2ECE3" title="#F2ECE3"></span></div>
+            <span>Tijolo Quente & Mostarda Caval</span>
+          </div>
           <p class="hub-tel tabular">(21) 96568-2775</p>
-        </div>
-        <div class="hub-actions">
-          <a class="hub-btn" href="./caval-barber-shop/" target="_blank" rel="noopener noreferrer">Abrir site</a>
-          <a class="hub-link" href="./caval-barber-shop/#agendar" target="_blank" rel="noopener noreferrer">Agendamento</a>
-          <button type="button" class="hub-copy" data-slug="caval-barber-shop/">Copiar link</button>
+          <div class="hub-actions">
+            <a class="hub-btn" href="./caval-barber-shop/" target="_blank" rel="noopener">Abrir site</a>
+            <a class="hub-link" href="./caval-barber-shop/#agendar" target="_blank" rel="noopener">Agendamento</a>
+            <button type="button" class="hub-copy" data-slug="caval-barber-shop/">Copiar link</button>
+          </div>
         </div>
       </article>
   </section>
