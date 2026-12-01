@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florencio’s · Barbearia em Icaraí</title>
+  <meta name="description" content="Corte de precisão, navalha quente e horário marcado no coração de Icaraí.">
+  <meta property="og:title" content="Florencio’s · Icaraí">
+  <meta property="og:description" content="Corte de precisão, navalha quente e horário marcado no coração de Icaraí.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a href="#inicio" class="wordmark" data-hero-enter style="transition-delay:40ms">Florencio’s</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#casa" data-hero-enter style="transition-delay:90ms">A casa</a>
+      <a href="#servicos" data-hero-enter style="transition-delay:140ms">Serviços</a>
+      <a href="#agendar" class="nav-book" data-hero-enter style="transition-delay:190ms">Agendar</a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">Menu</button>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-ui>
+    <button type="button" class="mobile-drawer-close" id="drawer-close">Fechar</button>
+    <nav aria-label="Menu móvel">
+      <a href="#inicio">Início</a>
+      <a href="#casa">A casa</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#ambiente">Ambiente</a>
+      <a href="#agendar">Agendar horário</a>
+    </nav>
+    <p class="footer-legal">Beco do Ouro, R. Gavião Peixoto, 104, Lj 106 · Icaraí</p>
+  </div>
+
+  <main>
+    <!-- HERO: Window opens to the edges -->
+    <section class="hero-wrap" id="inicio" aria-label="Apresentação">
+      <div class="hero-stage">
+        <div class="hero-media" id="hero-media">
+          <img src="../assets/hero-barber.jpg" alt="Interior clássico de barbearia com cadeira de couro preto e luz quente" width="1600" height="900">
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-left" id="hero-left">
+            <h1 class="hero-title">
+              <span class="line" data-hero-enter style="transition-delay:120ms">Florencio’s</span>
+              <span class="line line-accent" data-hero-enter style="transition-delay:210ms">Icaraí</span>
+            </h1>
+            <p class="hero-kind" data-hero-enter style="transition-delay:250ms">Barbearia em Icaraí, Niterói, RJ</p>
+          </div>
+
+          <div class="hero-right" id="hero-right">
+            <p class="hero-meta tabular" data-hero-enter style="transition-delay:240ms">
+              <strong>5,0 no Google</strong> · 128 avaliações<br>
+              <span id="hero-status">Horário marcado pelo WhatsApp</span>
+            </p>
+            <p class="hero-desc" data-hero-enter style="transition-delay:310ms">Corte de precisão, navalha quente e horário marcado no coração de Icaraí.</p>
+            <a href="#agendar" class="btn-primary" data-hero-enter style="transition-delay:380ms">Agendar horário</a>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint" id="hero-hint" aria-hidden="true">Role para entrar</div>
+      </div>
+    </section>
+
+    <div class="section-shell">
+      <!-- SECTION 1: ABOUT (Wide photo, colour tile, facts) -->
+      <section class="about-section container" id="casa">
+        <h2 class="about-heading" data-reveal>Ofício sem pressa.</h2>
+        <p class="about-lead" data-reveal style="transition-delay:90ms">No Beco do Ouro, em Icaraí, a Florencio’s construiu nota máxima no Google com atendimento direto, corte limpo e respeito ao tempo de cada cliente.</p>
+
+        <div class="about-mosaic">
+          <div class="about-photo-tile" data-reveal style="transition-delay:140ms">
+            <img src="../assets/craft-tools.jpg" alt="Tesoura de aço, navalha aberta, pincel de barba e toalha escura sobre bancada de pedra" width="1200" height="900" loading="lazy">
+            <div class="about-photo-note">
+              <p>Cada cadeira segue um ritual simples: escuta atenta, acabamento na navalha e toalha quente para sair pronto sem perder a tarde.</p>
+            </div>
+          </div>
+
+          <div class="about-right-col">
+            <div class="colour-tile" data-reveal style="transition-delay:210ms">
+              <svg class="region-svg" viewBox="0 0 280 200" aria-hidden="true">
+      <path d="M24,148 C48,136 74,144 96,122 C118,100 132,74 166,68 C198,62 224,78 256,64 L256,184 L24,184 Z" fill="rgba(255,255,255,0.14)"/>
+      <path d="M52,132 L212,92 M88,162 L236,120 M124,78 L156,174" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" fill="none"/>
+      <circle cx="144" cy="108" r="14" fill="rgba(255,255,255,0.18)"/>
+      <circle cx="144" cy="108" r="5.5" fill="#ffffff"/>
+    </svg>
+              <div class="colour-tile-caption">
+                <span>Icaraí</span>
+                <span>Niterói, RJ</span>
+              </div>
+            </div>
+
+            <dl class="facts-grid">
+              <div class="fact-item" data-reveal style="transition-delay:250ms">
+                <dt>Avaliação</dt>
+                <dd class="tabular">5,0 / 5,0</dd>
+              </div>
+              <div class="fact-item" data-reveal style="transition-delay:300ms">
+                <dt>Avaliações</dt>
+                <dd class="tabular">128 no Google</dd>
+              </div>
+              <div class="fact-item" data-reveal style="transition-delay:350ms">
+                <dt>Endereço</dt>
+                <dd>Icaraí</dd>
+              </div>
+              <div class="fact-item" data-reveal style="transition-delay:400ms">
+                <dt>Funcionamento</dt>
+                <dd id="fact-status" class="tabular">Consulte horários</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SERVICES (Statement, table pushed right) -->
+      <section class="services-section container" id="servicos">
+        <h2 class="services-heading" data-reveal>
+          <span class="indent-line">Corte, barba e ritual</span>
+          <span class="plain-line">feitos sob medida.</span>
+        </h2>
+
+        <div class="services-layout">
+          <div class="services-photo-col" data-reveal style="transition-delay:120ms">
+            <img src="../assets/cut-portrait.jpg" alt="Barbeiro executando degradê de precisão com pente e máquina" width="900" height="1200" loading="lazy">
+          </div>
+
+          <div class="services-tag-col" data-reveal style="transition-delay:140ms">Serviços</div>
+
+          <div class="services-table-col">
+            <ul class="service-list">
+              <li class="service-row" data-reveal style="transition-delay:80ms">
+                <button type="button" class="service-btn" data-pick-service="Corte clássico">
+                  <span class="service-kind">Cabelo</span>
+                  <span class="service-name">Corte clássico na tesoura e máquina</span>
+                  <span class="service-price tabular">R$ 60 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:130ms">
+                <button type="button" class="service-btn" data-pick-service="Degradê / Skin fade">
+                  <span class="service-kind">Cabelo</span>
+                  <span class="service-name">Degradê navalhado com finalização</span>
+                  <span class="service-price tabular">R$ 65 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:180ms">
+                <button type="button" class="service-btn" data-pick-service="Corte + lavagem">
+                  <span class="service-kind">Cabelo</span>
+                  <span class="service-name">Corte completo com lavagem e pomada</span>
+                  <span class="service-price tabular">R$ 75 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:230ms">
+                <button type="button" class="service-btn" data-pick-service="Acabamento">
+                  <span class="service-kind">Manutenção</span>
+                  <span class="service-name">Acabamento e contorno na navalha</span>
+                  <span class="service-price tabular">R$ 30 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row group-break" data-reveal style="transition-delay:280ms">
+                <button type="button" class="service-btn" data-pick-service="Barba com toalha quente">
+                  <span class="service-kind">Barba</span>
+                  <span class="service-name">Barboterapia com toalha quente e óleo</span>
+                  <span class="service-price tabular">R$ 50 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:330ms">
+                <button type="button" class="service-btn" data-pick-service="Combo corte e barba">
+                  <span class="service-kind">Combo</span>
+                  <span class="service-name">Corte completo + barba na toalha quente</span>
+                  <span class="service-price tabular">R$ 100 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:380ms">
+                <button type="button" class="service-btn" data-pick-service="Sobrancelha na navalha">
+                  <span class="service-kind">Detalhe</span>
+                  <span class="service-name">Limpeza de sobrancelha na navalha</span>
+                  <span class="service-price tabular">R$ 25 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+              <li class="service-row" data-reveal style="transition-delay:430ms">
+                <button type="button" class="service-btn" data-pick-service="Hidratação capilar">
+                  <span class="service-kind">Tratamento</span>
+                  <span class="service-name">Hidratação e finalização personalizada</span>
+                  <span class="service-price tabular">R$ 45 <span class="service-arrow" aria-hidden="true">→</span></span>
+                </button>
+              </li>
+            </ul>
+            <p class="services-footnote" data-reveal style="transition-delay:460ms">
+              Clique em qualquer serviço para já abrir o agendamento preenchido. Tabela ilustrativa, ajustada com os seus valores reais.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 3: GALLERY RISING TRIPTYCH -->
+    <section class="triptych-wrap" id="ambiente" aria-label="Ambiente da barbearia">
+      <div class="triptych-stage">
+        <div class="triptych-header">
+          <h2 class="triptych-heading" data-reveal>Cadeira, navalha e silêncio<br>no ritmo certo.</h2>
+          <p class="triptych-sub" data-reveal style="transition-delay:100ms">Um espaço pensado para você sentar, relaxar e sair impecável.</p>
+        </div>
+
+        <div class="triptych-frames">
+          <div class="trip-side" id="trip-left">
+            <img src="../assets/beard-ritual.jpg" alt="Ritual de toalha quente com vapor na barbearia" width="1200" height="900" loading="lazy">
+          </div>
+          <div class="trip-center" id="trip-center">
+            <img src="../assets/barber-finish.jpg" alt="Acabamento de corte masculino na tesoura com iluminação lateral" width="900" height="1200" loading="lazy">
+          </div>
+          <div class="trip-side" id="trip-right">
+            <img src="../assets/craft-tools.jpg" alt="Ferramentas clássicas de barbearia sobre pedra escura" width="1200" height="900" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT & LIVE INTERACTIVE BOOKING CARD -->
+    <section class="booking-section" id="agendar" aria-label="Agendamento e visita">
+      <div class="booking-bg">
+        <img src="../assets/interior-mirror.jpg" alt="Estações de corte com espelhos iluminados e parede escura" width="1600" height="900" loading="lazy">
+      </div>
+
+      <div class="booking-card" data-reveal data-ui>
+        <h2 class="booking-card-title">Agendar horário</h2>
+        <p class="booking-card-address">Beco do Ouro, R. Gavião Peixoto, 104, Lj 106<br>Icaraí, Niterói, RJ</p>
+
+        <ul class="booking-hours">
+          <li><span>Seg a Sex</span><span class="tabular">9h às 20h</span></li>
+          <li><span>Sábado</span><span class="tabular">9h30 às 18h30</span></li>
+          <li><span>Domingo</span><span class="tabular">Fechado</span></li>
+        </ul>
+
+        <div class="booking-form-block">
+          <div class="field-group">
+            <span class="field-title">Escolha o serviço</span>
+            <div class="chip-grid" id="booking-services">
+              <button type="button" class="choice-chip active" data-service="Combo corte e barba">Corte + Barba</button>
+              <button type="button" class="choice-chip" data-service="Corte clássico">Corte</button>
+              <button type="button" class="choice-chip" data-service="Barba com toalha quente">Barba</button>
+              <button type="button" class="choice-chip" data-service="Acabamento">Acabamento</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-title">Dia disponível</span>
+            <div class="chip-grid" id="booking-days"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-title">Horário preferido</span>
+            <div class="chip-grid slots-grid" id="booking-slots"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="booking-name" class="field-title">Seu nome (opcional)</label>
+            <input type="text" id="booking-name" class="name-input" placeholder="Como prefere ser chamado?">
+          </div>
+        </div>
+
+        <div class="booking-utility-row">
+          <span class="tabular">(21) 97182-8260</span>
+          <button type="button" class="copy-link-btn" id="copy-booking-link">Copiar link de agendamento</button>
+        </div>
+
+        <button type="button" class="booking-submit" id="booking-submit">Confirmar no WhatsApp</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 5: SPLIT FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-photo">
+      <img src="../assets/beard-ritual.jpg" alt="Detalhe de atendimento com toalha quente e café na barbearia" width="1200" height="900" loading="lazy">
+    </div>
+
+    <div class="footer-menu-panel">
+      <div class="footer-wordmark">Florencio’s</div>
+
+      <ul class="footer-big-menu">
+        <li data-reveal style="transition-delay:40ms"><a href="#inicio">Início</a></li>
+        <li data-reveal style="transition-delay:90ms"><a href="#casa">A casa</a></li>
+        <li data-reveal style="transition-delay:140ms"><a href="#servicos">Serviços</a></li>
+        <li data-reveal style="transition-delay:190ms"><a href="#ambiente">Ambiente</a></li>
+        <li data-reveal style="transition-delay:240ms"><a href="#agendar">Agendar</a></li>
+      </ul>
+
+      <div>
+        <div class="footer-info-cols">
+          <div>
+            <p>Beco do Ouro, R. Gavião Peixoto, 104, Lj 106<br>Icaraí, Niterói, RJ</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&query=FLORENCIO'S BARBERSHOP Icaraí Niterói, RJ" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
+          </div>
+          <div>
+            <p class="tabular">WhatsApp: <a href="https://wa.me/5521971828260" target="_blank" rel="noopener noreferrer">(21) 97182-8260</a></p>
+            
+          </div>
+        </div>
+        <p class="footer-legal">Prévia personalizada para Florencio’s. Fotos e tabela são ilustrativas e ajustadas sob medida para a sua barbearia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.__BARBER_CFG__ = {"name": "Florencio’s", "phoneClean": "21971828260", "schedule": {"0": null, "1": {"open": "10:00", "close": "19:00", "openMin": 600, "closeMin": 1140}, "2": {"open": "10:00", "close": "19:00", "openMin": 600, "closeMin": 1140}, "3": {"open": "10:00", "close": "19:30", "openMin": 600, "closeMin": 1170}, "4": {"open": "10:00", "close": "19:30", "openMin": 600, "closeMin": 1170}, "5": {"open": "09:00", "close": "20:00", "openMin": 540, "closeMin": 1200}, "6": {"open": "09:30", "close": "18:30", "openMin": 570, "closeMin": 1110}}};</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
