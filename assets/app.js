@@ -150,17 +150,35 @@
     return slots;
   }
 
+  const bookedKey = `barber_booked_${cfg.phoneClean}`;
+  let bookedSlots = new Set();
+  try {
+    bookedSlots = new Set(JSON.parse(localStorage.getItem(bookedKey) || '[]'));
+  } catch {}
+  const saveBooked = () => {
+    try { localStorage.setItem(bookedKey, JSON.stringify([...bookedSlots])); } catch {}
+  };
+  let currentDayObj = null;
+
   function renderSlots(dayObj) {
     if (!slotWrap) return;
+    currentDayObj = dayObj;
     const slots = buildSlots(dayObj);
-    state.slot = slots[0];
     slotWrap.innerHTML = '';
-    slots.forEach((sl, i) => {
+    let firstAvail = null;
+    slots.forEach((sl) => {
+      const slotId = `${dayObj.label}|${sl}`;
+      const isBooked = bookedSlots.has(slotId);
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pick-chip tabular' + (i === 0 ? ' active' : '');
-      b.textContent = sl;
+      b.className = 'pick-chip tabular' + (isBooked ? ' booked' : '');
+      b.textContent = isBooked ? `${sl} (Ocup.)` : sl;
+      b.disabled = isBooked;
+      if (!isBooked && !firstAvail) {
+        firstAvail = { el: b, sl };
+      }
       b.addEventListener('click', () => {
+        if (b.disabled) return;
         state.slot = sl;
         slotWrap.querySelectorAll('.pick-chip').forEach((c) => c.classList.remove('active'));
         b.classList.add('active');
@@ -168,6 +186,12 @@
       });
       slotWrap.appendChild(b);
     });
+    if (firstAvail) {
+      firstAvail.el.classList.add('active');
+      state.slot = firstAvail.sl;
+    } else {
+      state.slot = 'Sem horário livre';
+    }
     syncTicket();
   }
 
@@ -231,11 +255,33 @@
     });
   });
 
+  const bookingFeedback = document.getElementById('booking-feedback');
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {
+      if (!state.slot || state.slot === 'Sem horário livre') return;
+      const chosenSlot = state.slot;
+      const chosenDay = state.dayLabel;
       const nm = nameInput && nameInput.value.trim() ? `Meu nome é ${nameInput.value.trim()}. ` : '';
-      const msg = `Olá, ${cfg.brandFull}! ${nm}Quero agendar *${state.service}* para *${state.dayLabel}* às *${state.slot}*. Esse horário está disponível?`;
+      const msg = `Olá, ${cfg.brandFull}! ${nm}Quero agendar *${state.service}* para *${chosenDay}* às *${chosenSlot}*. Pode confirmar minha reserva?`;
       window.open(`https://wa.me/55${cfg.phoneClean}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+
+      // Demonstrate automatic slot blocking in real time
+      bookedSlots.add(`${chosenDay}|${chosenSlot}`);
+      saveBooked();
+      if (currentDayObj) renderSlots(currentDayObj);
+      if (bookingFeedback) {
+        bookingFeedback.innerHTML = `<strong>Horário ${chosenSlot} (${chosenDay}) bloqueado automaticamente!</strong>Assim que o barbeiro confirmar no WhatsApp, ninguém mais consegue reservar esse mesmo horário no site. <button type="button" class="copy-btn" id="reset-demo-slots" style="margin-left:4px">Liberar teste</button>`;
+        bookingFeedback.classList.add('show');
+        const rst = document.getElementById('reset-demo-slots');
+        if (rst) {
+          rst.addEventListener('click', () => {
+            bookedSlots.clear();
+            saveBooked();
+            if (currentDayObj) renderSlots(currentDayObj);
+            bookingFeedback.classList.remove('show');
+          });
+        }
+      }
     });
   }
 

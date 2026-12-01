@@ -945,6 +945,30 @@ html.cursor-on .cur-dot { opacity: 1; }
   color: var(--accent-ink);
   border-color: var(--accent);
 }
+.pick-chip.booked {
+  opacity: 0.36;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.booking-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--light-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  display: none;
+}
+.booking-feedback.show { display: block; }
+.booking-feedback strong { display: block; margin-bottom: 3px; }
+.booking-sync-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 56ch;
+}
 .studio-input {
   width: 100%;
   padding: 14px 16px;
